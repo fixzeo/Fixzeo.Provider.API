@@ -2,11 +2,11 @@
 
 Server code that only the **provider app (Fixzeo.Provider.UI)** calls: Supabase Edge Functions (Deno, TypeScript).
 Today this folder holds no functions. Everything the provider app uses on the server is still a Postgres
-function in the shared database (`Fixzeo.Database/supabase/migrations/`), e.g. `accept_offer`, `advance_job`, `submit_quote`, `submit_identity`, `crew_request`.
+function in the database (`api/supabase/migrations/` in the Fixzeo.API repo), e.g. `accept_offer`, `advance_job`, `submit_quote`, `submit_identity`, `crew_request`.
 
 ## What goes here, and what does not
 
-| Here (Edge Functions) | In the database (`Fixzeo.Database`) |
+| Here (Edge Functions) | In the database (Fixzeo.API repo) |
 |---|---|
 | Calls to outside services that need a secret key: ID and background checks (KYC provider), payouts to pros, masked calls, photo checks | Prices, commission, matching, OTP checks, status changes, access rules |
 | Webhooks from those services (signature checked first) | Every table, with Row Level Security and a test |
@@ -27,11 +27,11 @@ api/
   .env.example                names of the secrets (never values)
 ```
 
-Before the first function: confirm how the Supabase CLI deploys a function that lives outside
-`Fixzeo.Database/supabase/functions/` (a per-function `entrypoint` in the database config, or a copy
-step in CI). Nothing depends on it yet.
+Before the first function: confirm how the Supabase CLI deploys functions from a repo that does
+not hold the database (a `supabase/` folder here with only `functions/`, linked to the same project).
+Nothing depends on it yet.
 
 ## Secrets
 
-Set with `npx supabase secrets set NAME=value` (from the `Fixzeo.Database` folder) or in the Supabase
+Set with `npx supabase secrets set NAME=value` (from the Fixzeo.API repo's `api` folder) or in the Supabase
 dashboard. Never in this folder, never in an app, never in chat.
